@@ -1,0 +1,32 @@
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-logo">A</div>
+      <div class="brand-text">
+        <div class="brand-title">Attendance & Leave</div>
+        <div class="brand-sub">Student / Teacher System</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <% if (currentUser) { %>
+        <a href="/dashboard">Dashboard</a>
+
+        <% if (currentUser.role === "student") { %>
+          <a href="/attendance/student">My Attendance</a>
+          <a href="/leaves/student">My Leaves</a>
+        <% } else { %>
+          <a href="/attendance/teacher">Attendance Report</a>
+          <a href="/leaves/teacher">Leave Requests</a>
+        <% } %>
+
+        <form method="POST" action="/logout" style="display:inline;">
+          <button class="btn btn-outline" type="submit">Logout</button>
+        </form>
+      <% } else { %>
+        <a href="/login">Login</a>
+        <a href="/register" class="btn btn-primary">Create Account</a>
+      <% } %>
+    </nav>
+  </div>
+</header>

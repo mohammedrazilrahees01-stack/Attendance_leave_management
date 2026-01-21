@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Leave Requests</title>
+    <link rel="stylesheet" href="/css/style.css" />
+</head>
+
+<body>
+    <%- include("partials/header") %>
+
+        <main class="container">
+            <div class="page-head">
+                <div>
+                    <h1>Leave Requests</h1>
+                    <p class="muted">Approve or reject student leave requests.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <% if (leaves.length===0) { %>
+                    <p class="muted">No leave requests found.</p>
+                    <% } else { %>
+                        <div class="table-wrap">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Student</th>
+                                        <th>From</th>
+                                        <th>To</th>
+                                        <th>Reason</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% leaves.forEach(l=> { %>
+                                        <tr>
+                                            <td>
+                                                <strong>
+                                                    <%= l.full_name %>
+                                                </strong><br />
+                                                <span class="muted">
+                                                    <%= l.email %>
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <%= l.from_date %>
+                                            </td>
+                                            <td>
+                                                <%= l.to_date %>
+                                            </td>
+                                            <td>
+                                                <%= l.reason %>
+                                            </td>
+                                            <td>
+                                                <% if (l.status==="Approved" ) { %>
+                                                    <span class="badge badge-ok">Approved</span>
+                                                    <% } else if (l.status==="Rejected" ) { %>
+                                                        <span class="badge badge-warn">Rejected</span>
+                                                        <% } else { %>
+                                                            <span class="badge badge-warn">Pending</span>
+                                                            <% } %>
+                                            </td>
+                                            <td>
+                                                <% if (l.status==="Pending" ) { %>
+                                                    <form method="POST" action="/leaves/teacher/<%= l.id %>"
+                                                        class="form" style="gap:8px;">
+                                                        <input type="text" name="teacher_note"
+                                                            placeholder="Note (optional)" />
+                                                        <div style="display:flex; gap:8px;">
+                                                            <button class="btn btn-small btn-primary" type="submit"
+                                                                name="action" value="Approved">Approve</button>
+                                                            <button class="btn btn-small btn-danger" type="submit"
+                                                                name="action" value="Rejected">Reject</button>
+                                                        </div>
+                                                    </form>
+                                                    <% } else { %>
+                                                        <span class="muted">Completed</span>
+                                                        <% } %>
+                                            </td>
+                                        </tr>
+                                        <% }) %>
+                                </tbody>
+                            </table>
+                        </div>
+                        <% } %>
+            </div>
+        </main>
+
+        <%- include("partials/footer") %>
+</body>
+
+</html>

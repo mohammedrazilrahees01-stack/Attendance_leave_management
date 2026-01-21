@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Attendance Report</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+
+<body>
+  <%- include("partials/header") %>
+
+    <main class="container">
+      <div class="page-head">
+        <div>
+          <h1>Attendance Report</h1>
+          <p class="muted">View students attendance records.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Today Summary (<%= today %>)</h3>
+        <div class="table-wrap" style="margin-top:10px;">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% todayRecords.forEach(t=> { %>
+                <tr>
+                  <td>
+                    <%= t.full_name %>
+                  </td>
+                  <td>
+                    <% if (!t.status) { %>
+                      <span class="badge badge-warn">Not Marked</span>
+                      <% } else if (t.status==="Present" ) { %>
+                        <span class="badge badge-ok">Present</span>
+                        <% } else { %>
+                          <span class="badge badge-warn">Absent</span>
+                          <% } %>
+                  </td>
+                </tr>
+                <% }) %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card mt-16">
+        <div class="card-title">Latest Records</div>
+        <div class="table-wrap" style="margin-top:10px;">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Student</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% records.forEach(r=> { %>
+                <tr>
+                  <td>
+                    <%= r.date %>
+                  </td>
+                  <td>
+                    <%= r.full_name %>
+                  </td>
+                  <td>
+                    <% if (r.status==="Present" ) { %>
+                      <span class="badge badge-ok">Present</span>
+                      <% } else { %>
+                        <span class="badge badge-warn">Absent</span>
+                        <% } %>
+                  </td>
+                </tr>
+                <% }) %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+
+    <%- include("partials/footer") %>
+</body>
+
+</html>

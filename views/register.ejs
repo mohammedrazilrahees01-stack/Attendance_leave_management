@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register | Attendance</title>
+    <link rel="stylesheet" href="/css/style.css" />
+</head>
+
+<body>
+    <%- include("partials/header") %>
+
+        <main class="container">
+            <div class="auth-card">
+                <h1>Create Account</h1>
+                <p class="muted">Choose Student or Teacher role.</p>
+
+                <%- include("partials/alerts", { error: error, success: null }) %>
+
+                    <form method="POST" action="/register" class="form">
+                        <label>Full Name</label>
+                        <input type="text" name="full_name" required />
+
+                        <label>Email</label>
+                        <input type="email" name="email" required />
+
+                        <label>Password</label>
+                        <input type="password" name="password" required />
+
+                        <label>Role</label>
+                        <select name="role" required>
+                            <option value="student">Student</option>
+                            <option value="teacher">Teacher</option>
+                        </select>
+
+                        <button class="btn btn-primary" type="submit">Create Account</button>
+                    </form>
+
+                    <div class="auth-footer">
+                        Already registered? <a href="/login">Login</a>
+                    </div>
+            </div>
+        </main>
+
+        <%- include("partials/footer") %>
+</body>
+
+</html>

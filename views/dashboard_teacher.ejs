@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Teacher Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css" />
+</head>
+
+<body>
+    <%- include("partials/header") %>
+
+        <main class="container">
+            <div class="page-head">
+                <div>
+                    <h1>Teacher Dashboard</h1>
+                    <p class="muted">Welcome, <strong>
+                            <%= currentUser.full_name %>
+                        </strong></p>
+                </div>
+            </div>
+
+            <div class="grid-3">
+                <div class="card">
+                    <div class="card-title">Students</div>
+                    <div class="kpi">
+                        <%= studentCount %>
+                    </div>
+                    <div class="muted">Registered students</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">Today</div>
+                    <div class="kpi" style="font-size:18px">
+                        <%= today %>
+                    </div>
+                    <div class="muted">Date</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">Pending Leaves</div>
+                    <div class="kpi">
+                        <%= pendingLeaves %>
+                    </div>
+                    <div class="muted">Requests awaiting action</div>
+                </div>
+            </div>
+
+            <div class="card mt-16">
+                <div class="row-between">
+                    <div>
+                        <h3>Quick Actions</h3>
+                        <p class="muted">Manage attendance and leave approvals.</p>
+                    </div>
+                    <div class="page-actions">
+                        <a class="btn btn-primary" href="/attendance/teacher">Attendance Report</a>
+                        <a class="btn btn-outline" href="/leaves/teacher">Leave Requests</a>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <%- include("partials/footer") %>
+</body>
+
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Leaves</title>
+    <link rel="stylesheet" href="/css/style.css" />
+</head>
+
+<body>
+    <%- include("partials/header") %>
+
+        <main class="container">
+            <div class="page-head">
+                <div>
+                    <h1>My Leave Requests</h1>
+                    <p class="muted">Apply leave and track approval status.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <%- include("partials/alerts", { error: error, success: null }) %>
+
+                    <h3>Apply Leave</h3>
+                    <form method="POST" action="/leaves/student" class="form" style="margin-top:10px;">
+                        <div class="grid-2">
+                            <div>
+                                <label>From Date</label>
+                                <input type="date" name="from_date" required />
+                            </div>
+                            <div>
+                                <label>To Date</label>
+                                <input type="date" name="to_date" required />
+                            </div>
+                        </div>
+
+                        <label>Reason</label>
+                        <input type="text" name="reason" placeholder="ex: Sick leave" required />
+
+                        <button class="btn btn-primary" type="submit">Submit Leave Request</button>
+                    </form>
+            </div>
+
+            <div class="card mt-16">
+                <div class="card-title">Leave History</div>
+
+                <% if (leaves.length===0) { %>
+                    <p class="muted">No leave requests yet.</p>
+                    <% } else { %>
+                        <div class="table-wrap">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>From</th>
+                                        <th>To</th>
+                                        <th>Reason</th>
+                                        <th>Status</th>
+                                        <th>Teacher Note</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% leaves.forEach(l=> { %>
+                                        <tr>
+                                            <td>
+                                                <%= l.from_date %>
+                                            </td>
+                                            <td>
+                                                <%= l.to_date %>
+                                            </td>
+                                            <td>
+                                                <%= l.reason %>
+                                            </td>
+                                            <td>
+                                                <% if (l.status==="Approved" ) { %>
+                                                    <span class="badge badge-ok">Approved</span>
+                                                    <% } else if (l.status==="Rejected" ) { %>
+                                                        <span class="badge badge-warn">Rejected</span>
+                                                        <% } else { %>
+                                                            <span class="badge badge badge-warn">Pending</span>
+                                                            <% } %>
+                                            </td>
+                                            <td>
+                                                <%= l.teacher_note || "-" %>
+                                            </td>
+                                        </tr>
+                                        <% }) %>
+                                </tbody>
+                            </table>
+                        </div>
+                        <% } %>
+            </div>
+        </main>
+
+        <%- include("partials/footer") %>
+</body>
+
+</html>
